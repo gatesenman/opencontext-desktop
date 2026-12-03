@@ -16,6 +16,7 @@ const { config } = require("./config");
 const { logger } = require("./logger");
 const { resolveToolchain } = require("./toolchain");
 const { findFreePort, daemonEntry } = require("./env-check");
+const { upstreamUrl } = require("./access-url");
 const daemon = require("./daemon");
 
 /* ── token store (persisted in config.json, values are local-only) ───── */
@@ -101,7 +102,7 @@ async function startProxy() {
 			const body = Buffer.concat(chunks);
 			const target = daemon.status().url;
 			if (!target) throw new Error("服务未运行");
-			const upstreamResponse = await fetch(`${target}${request.url}`, {
+			const upstreamResponse = await fetch(upstreamUrl(target, request.url), {
 				method: request.method,
 				headers: { "content-type": request.headers["content-type"] ?? "application/json" },
 				body: ["GET", "HEAD"].includes(request.method) ? undefined : body,
