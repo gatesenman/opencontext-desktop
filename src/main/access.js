@@ -17,6 +17,7 @@ const { logger } = require("./logger");
 const { resolveToolchain } = require("./toolchain");
 const { findFreePort, daemonEntry } = require("./env-check");
 const { upstreamUrl } = require("./access-url");
+const { matchBearer } = require("./access-auth");
 const daemon = require("./daemon");
 
 /* ── token store (persisted in config.json, values are local-only) ───── */
@@ -71,14 +72,7 @@ function proxyStatus() {
 }
 
 function matchToken(header) {
-	const value = String(header ?? "");
-	if (!value.toLowerCase().startsWith("bearer ")) return null;
-	const raw = value.slice(7).trim();
-	return listTokens().find((token) => {
-		const a = Buffer.from(token.value);
-		const b = Buffer.from(raw);
-		return a.length === b.length && crypto.timingSafeEqual(a, b);
-	});
+	return matchBearer(header, listTokens());
 }
 
 async function startProxy() {
