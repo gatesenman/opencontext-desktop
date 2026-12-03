@@ -3,6 +3,7 @@
 const fs = require("node:fs");
 const { paths, ensureDirs } = require("./paths");
 const { logger } = require("./logger");
+const { clone, merge, sanitizeSettings } = require("./config-merge");
 
 const DEFAULTS = {
 	/** Set once the runtime finished installing and passed its health check. */
@@ -49,22 +50,6 @@ const DEFAULTS = {
 	},
 };
 
-function clone(value) {
-	return JSON.parse(JSON.stringify(value));
-}
-
-function merge(base, patch) {
-	const out = clone(base);
-	for (const [key, value] of Object.entries(patch ?? {})) {
-		if (value && typeof value === "object" && !Array.isArray(value)) {
-			out[key] = merge(base[key] ?? {}, value);
-		} else if (value !== undefined) {
-			out[key] = value;
-		}
-	}
-	return out;
-}
-
 let state = clone(DEFAULTS);
 let loaded = false;
 
@@ -74,6 +59,7 @@ function load() {
 	try {
 		const raw = fs.readFileSync(paths.configFile, "utf8");
 		state = merge(DEFAULTS, JSON.parse(raw));
+		state.settings = sanitizeSettings(state.settings);
 	} catch (error) {
 		if (error.code !== "ENOENT") {
 			logger.warn("config", `unreadable config, falling back to defaults: ${error.message}`);
@@ -102,7 +88,7 @@ const config = {
 		return clone(state);
 	},
 	patchSettings(patch) {
-		return config.patch({ settings: patch });
+		return config.patch({ settings: sanitizeSettings(patch) });
 	},
 	reset() {
 		state = clone(DEFAULTS);

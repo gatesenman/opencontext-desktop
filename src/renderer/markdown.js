@@ -13,16 +13,44 @@
 			(char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char],
 		);
 
+	function linkify(html) {
+		let out = "";
+		let i = 0;
+		const open = /\[([^\]]+)\]\(/g;
+		let match;
+		while ((match = open.exec(html))) {
+			out += html.slice(i, match.index);
+			let cursor = open.lastIndex;
+			let depth = 1;
+			const urlStart = cursor;
+			while (cursor < html.length && depth > 0) {
+				const char = html[cursor];
+				if (char === "(") depth += 1;
+				else if (char === ")") depth -= 1;
+				else if (char === " " || char === "\t") break;
+				if (depth > 0) cursor += 1;
+			}
+			const url = html.slice(urlStart, cursor);
+			const decoded = url.replace(/&amp;/g, "&");
+			if (depth === 0 && /^https?:\/\//i.test(decoded)) {
+				out += `<a href="${url}" target="_blank" rel="noreferrer">${match[1]}</a>`;
+				i = cursor + 1;
+				open.lastIndex = i;
+			} else {
+				out += match[0];
+				i = match.index + match[0].length;
+			}
+		}
+		return out + html.slice(i);
+	}
+
 	function inline(text) {
 		let html = escapeHtml(text);
 		html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
 		html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
 		html = html.replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
 		html = html.replace(/~~([^~]+)~~/g, "<del>$1</del>");
-		html = html.replace(
-			/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
-			'<a href="$2" target="_blank" rel="noreferrer">$1</a>',
-		);
+		html = linkify(html);
 		return html;
 	}
 

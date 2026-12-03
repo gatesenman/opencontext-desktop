@@ -16,6 +16,8 @@ const { config } = require("./config");
 const { logger } = require("./logger");
 const { resolveToolchain } = require("./toolchain");
 const { findFreePort, daemonEntry } = require("./env-check");
+const { upstreamUrl } = require("./access-url");
+const { matchBearer } = require("./access-auth");
 const daemon = require("./daemon");
 
 /* ── token store (persisted in config.json, values are local-only) ───── */
@@ -70,14 +72,7 @@ function proxyStatus() {
 }
 
 function matchToken(header) {
-	const value = String(header ?? "");
-	if (!value.toLowerCase().startsWith("bearer ")) return null;
-	const raw = value.slice(7).trim();
-	return listTokens().find((token) => {
-		const a = Buffer.from(token.value);
-		const b = Buffer.from(raw);
-		return a.length === b.length && crypto.timingSafeEqual(a, b);
-	});
+	return matchBearer(header, listTokens());
 }
 
 async function startProxy() {
@@ -101,7 +96,7 @@ async function startProxy() {
 			const body = Buffer.concat(chunks);
 			const target = daemon.status().url;
 			if (!target) throw new Error("服务未运行");
-			const upstreamResponse = await fetch(`${target}${request.url}`, {
+			const upstreamResponse = await fetch(upstreamUrl(target, request.url), {
 				method: request.method,
 				headers: { "content-type": request.headers["content-type"] ?? "application/json" },
 				body: ["GET", "HEAD"].includes(request.method) ? undefined : body,
