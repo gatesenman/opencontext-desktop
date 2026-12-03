@@ -20,7 +20,7 @@
 		html = html.replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
 		html = html.replace(/~~([^~]+)~~/g, "<del>$1</del>");
 		html = html.replace(
-			/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+			/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/gi,
 			'<a href="$2" target="_blank" rel="noreferrer">$1</a>',
 		);
 		return html;
