@@ -20,6 +20,10 @@ OpenContext용 데스크톱 클라이언트. 로컬 메모리 저장소이며 �
 
 *첫 실행 설정: 런타임 설치*
 
+![설정: 사용자 이름, 검색 방식, 트레이 및 단축키](docs/screenshots/settings.png)
+
+*설정: 사용자 이름, 검색 방식, 트레이 및 단축키*
+
 ## 기능
 
 - **첫 실행 설정**: 플랫폼(Linux / macOS / Windows, x64 / arm64), Node.js, npm, npm 레지스트리, 포트를 확인한 뒤 한 번에 모두 설치합니다. 머신에 적합한 Node.js(≥ 20)가 없으면 `nodejs.org`에서 관리되는 Node.js LTS를 받습니다. 그런 다음 `@melandlabs/opencontext`와 `@melandlabs/ai-rag`를 앱 데이터 디렉터리에 설치하고 상태 확인을 실행합니다.

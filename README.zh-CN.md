@@ -22,6 +22,10 @@ OpenContext 桌面版：一键安装、开箱可用的本机记忆库客户端�
 
 *首次运行：安装运行环境*
 
+![设置：用户名、搜索方式、托盘与快捷键](docs/screenshots/settings.png)
+
+*设置：用户名、搜索方式、托盘与快捷键*
+
 ## 功能特性
 
 - **首次启动向导**：检测平台（Linux / macOS / Windows，x64 / arm64）、Node.js、npm、npm 源与端口，然后一键安装。本机没有合适的 Node.js（≥ 20）时，会从 `nodejs.org` 下载托管的 Node.js LTS；接着把 `@melandlabs/opencontext` 和 `@melandlabs/ai-rag` 安装到应用数据目录，并做健康检查。
