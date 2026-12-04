@@ -20,6 +20,10 @@ Un cliente de escritorio de un clic para **OpenContext**, un almacén de memoria
 
 *Configuración inicial: instalar el entorno de ejecución*
 
+![Ajustes: nombre de usuario, modo de búsqueda, bandeja y atajos](docs/screenshots/settings.png)
+
+*Ajustes: nombre de usuario, modo de búsqueda, bandeja y atajos*
+
 ## Funciones
 
 - **Configuración del primer arranque**: comprueba la plataforma (Linux / macOS / Windows, x64 / arm64), Node.js, npm, el registro de npm y el puerto, y luego instala todo con un clic. Si la máquina no tiene un Node.js adecuado (≥ 20), descarga un Node.js LTS gestionado desde `nodejs.org`. Después instala `@melandlabs/opencontext` y `@melandlabs/ai-rag` en el directorio de datos de la aplicación y ejecuta una comprobación de estado.

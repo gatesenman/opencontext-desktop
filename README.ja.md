@@ -20,6 +20,10 @@ OpenContext 向けデスクトップクライアント。ローカルメモリ�
 
 *初回セットアップ：ランタイムのインストール*
 
+![設定：ユーザー名、検索方式、トレイ、ショートカット](docs/screenshots/settings.png)
+
+*設定：ユーザー名、検索方式、トレイ、ショートカット*
+
 ## 機能
 
 - **初回セットアップ**：プラットフォーム（Linux / macOS / Windows、x64 / arm64）、Node.js、npm、npm レジストリ、ポートを確認し、ワンクリックですべてを入れます。マシンに適切な Node.js（≥ 20）がない場合は、`nodejs.org` から管理対象の Node.js LTS をダウンロードします。その後 `@melandlabs/opencontext` と `@melandlabs/ai-rag` をアプリデータディレクトリに入れ、ヘルスチェックを実行します。

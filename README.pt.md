@@ -20,6 +20,10 @@ Um cliente de ambiente de trabalho de um clique para o **OpenContext**, um armaz
 
 *Configuração inicial: instalar o ambiente de execução*
 
+![Definições: nome de utilizador, modo de pesquisa, tabuleiro e atalhos](docs/screenshots/settings.png)
+
+*Definições: nome de utilizador, modo de pesquisa, tabuleiro e atalhos*
+
 ## Funcionalidades
 
 - **Configuração da primeira execução**: verifica a plataforma (Linux / macOS / Windows, x64 / arm64), Node.js, npm, o registo npm e a porta, e depois instala tudo com um clique. Se a máquina não tiver um Node.js adequado (≥ 20), transfere um Node.js LTS gerido de `nodejs.org`. Em seguida instala `@melandlabs/opencontext` e `@melandlabs/ai-rag` no diretório de dados da aplicação e executa uma verificação de estado.

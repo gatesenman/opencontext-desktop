@@ -20,6 +20,10 @@ Ein Ein-Klick-Desktop-Client für **OpenContext**, einen lokalen Speicherspeiche
 
 *Ersteinrichtung: Laufzeitumgebung installieren*
 
+![Einstellungen: Benutzername, Suchmodus, Infobereich und Tastenkürzel](docs/screenshots/settings.png)
+
+*Einstellungen: Benutzername, Suchmodus, Infobereich und Tastenkürzel*
+
 ## Funktionen
 
 - **Einrichtung beim ersten Start**: prüft die Plattform (Linux / macOS / Windows, x64 / arm64), Node.js, npm, die npm-Registrierung und den Port und installiert dann alles mit einem Klick. Hat der Rechner kein geeignetes Node.js (≥ 20), lädt er ein verwaltetes Node.js LTS von `nodejs.org` herunter. Anschließend installiert er `@melandlabs/opencontext` und `@melandlabs/ai-rag` ins App-Datenverzeichnis und führt eine Gesundheitsprüfung aus.

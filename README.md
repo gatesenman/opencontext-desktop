@@ -20,6 +20,10 @@ A one-click desktop client for **OpenContext**, a local memory store that runs e
 
 *First-run setup: install the runtime*
 
+![Settings: user name, search mode, tray, and hotkeys](docs/screenshots/settings.png)
+
+*Settings: user name, search mode, tray, and hotkeys*
+
 ## Features
 
 - **First-run setup**: checks the platform (Linux / macOS / Windows, x64 / arm64), Node.js, npm, the npm registry and the port, then installs everything with one click. If the machine has no suitable Node.js (≥ 20), it downloads a managed Node.js LTS from `nodejs.org`. It then installs `@melandlabs/opencontext` and `@melandlabs/ai-rag` into the app data directory and runs a health check.

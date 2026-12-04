@@ -20,6 +20,10 @@ Un client de bureau en un clic pour **OpenContext**, un magasin de mémoire loca
 
 *Premier lancement : installer l’environnement d’exécution*
 
+![Paramètres : nom d’utilisateur, mode de recherche, zone de notification et raccourcis](docs/screenshots/settings.png)
+
+*Paramètres : nom d’utilisateur, mode de recherche, zone de notification et raccourcis*
+
 ## Fonctionnalités
 
 - **Configuration du premier lancement** : vérifie la plateforme (Linux / macOS / Windows, x64 / arm64), Node.js, npm, le registre npm et le port, puis installe tout en un clic. Si la machine n'a pas de Node.js adapté (≥ 20), elle télécharge un Node.js LTS géré depuis `nodejs.org`. Elle installe ensuite `@melandlabs/opencontext` et `@melandlabs/ai-rag` dans le répertoire de données de l'application et lance un contrôle de santé.
