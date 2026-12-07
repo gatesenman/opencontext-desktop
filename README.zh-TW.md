@@ -10,7 +10,7 @@ OpenContext 桌面版：一鍵安裝的本機記憶庫客戶端
 
 OpenContext 桌面版：一鍵安裝、開箱可用的本機記憶庫客戶端。
 
-這是 OpenContext agentic context runtime（[`@melandlabs/opencontext`](https://www.npmjs.com/package/@melandlabs/opencontext)）的 Electron 桌面外殼。首次啓動時它會檢測電腦環境、自動安裝運行時並啓動本地服務。之後可以在內建控制面板裏記錄、搜索、管理記憶，也可以通過 MCP 或帶令牌的 HTTP 接口接給 AI 工具，並支持應用內更新。所有內容只保存在本機。
+這是 OpenContext agentic context runtime（[`@melandlabs/opencontext`](https://www.npmjs.com/package/@melandlabs/opencontext)）的 Electron 桌面外殼。首次啓動時它會檢測電腦環境、自動安裝運行時並啓動本地服務。之後可以在內建控制面板裏記錄、搜尋、管理記憶，也可以通過 MCP 或帶令牌的 HTTP 接口接給 AI 工具，並支持應用內更新。所有內容只保存在本機。
 
 ## 介面截圖
 
@@ -30,13 +30,13 @@ OpenContext 桌面版：一鍵安裝、開箱可用的本機記憶庫客戶端�
 
 - **首次啓動嚮導**：檢測平臺（Linux / macOS / Windows，x64 / arm64）、Node.js、npm、npm 源與連接埠，然後一鍵安裝。本機沒有合適的 Node.js（≥ 20）時，會從 `nodejs.org` 下載託管的 Node.js LTS；接着把 `@melandlabs/opencontext` 和 `@melandlabs/ai-rag` 安裝到應用資料目錄，並做健康檢查。
 - **本地服務管理**：在 `127.0.0.1` 啓動 OpenContext HTTP 服務（預設連接埠 7421，被佔用時自動順延），支持自動啓動、啓動 / 停止 / 重啓、健康檢查、服務與桌面端日誌。
-- **首頁**：記一條（支持 Markdown 預覽）、關鍵詞搜索、最近記住的、匯出備份。
+- **首頁**：記一條（支持 Markdown 預覽）、關鍵詞搜尋、最近記住的、匯出備份。
 - **記憶庫**：統計、最近 14 天趨勢、按標籤篩選、排序、翻頁，回收站可還原 / 徹底刪除，JSON 匯入 / 匯出。
 - **AI 連接**
 - **MCP**：生成可直接貼上的 MCP 配置（Claude Desktop、Cursor 等），以 stdio 方式運行 `opencontext mcp`，讀寫同一個本地資料庫。
 - **訪問令牌**：主處理程序內建一個小代理（預設連接埠 7431），校驗 `Authorization: Bearer <令牌>` 後轉發到本地服務，令牌在介面中創建和吊銷。
-- **託盤與全局快捷鍵**：常駐系統託盤；`Control+Alt+O` 快速記一條，`Control+Alt+P` 查詢記憶（可在設置中修改）。
-- **搜索方式**：關鍵詞（預設，完全離線）、智能搜索（本地嵌入模型，首次下載約 90MB）、雲端模型（需自備 API Key 環境變量）。
+- **託盤與全局快捷鍵**：常駐系統託盤；`Control+Alt+O` 快速記一條，`Control+Alt+P` 查詢記憶（可在設定中修改）。
+- **搜尋方式**：關鍵詞（預設，完全離線）、智能搜尋（本地嵌入模型，首次下載約 90MB）、雲端模型（需自備 API Key 環境變量）。
 - **高級功能**：服務狀態、接口偵錯（`POST /v1/raw-messages`、`POST /v1/search`、`GET /v1/raw-messages/:id`）、內嵌頁面、運行日誌。
 - **自動更新**：基於 `electron-updater` 和 GitHub Releases（檢查、下載、重啓安裝）。
 
@@ -71,14 +71,14 @@ npm run dist:mac     # dmg + zip（x64、arm64）
 
 ## 設定
 
-在應用「設置」頁修改，保存在 Electron 使用者資料目錄下的 `config.json` 中（Linux 上例如 `~/.config/OpenContext Desktop`）。同一目錄下還有 `node-runtime/`、`server/`、`data/memory.db` 和 `logs/`。
+在應用「設定」頁修改，保存在 Electron 使用者資料目錄下的 `config.json` 中（Linux 上例如 `~/.config/OpenContext Desktop`）。同一目錄下還有 `node-runtime/`、`server/`、`data/memory.db` 和 `logs/`。
 
 | 配置項 | 預設值 |
 | --- | --- |
 | 監聽地址 / 連接埠 | `127.0.0.1` / `7421` |
 | 令牌代理連接埠 | `7431` |
 | 記憶後端 | `sqlite-vec`（可選 `chroma`、`none`） |
-| 嵌入模型 | `none`（關鍵詞搜索） |
+| 嵌入模型 | `none`（關鍵詞搜尋） |
 | 快速記一條 / 查詢記憶快捷鍵 | `Control+Alt+O` / `Control+Alt+P` |
 | npm 源 / Node.js 下載源 | npm 預設 / `https://nodejs.org/dist` |
 
